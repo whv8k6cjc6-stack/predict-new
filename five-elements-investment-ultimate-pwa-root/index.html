@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081018">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="投資羅盤">
+  <meta name="format-detection" content="telephone=no">
+  <title>投資命理羅盤 Ultimate</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">四書合參 · 職業投資自用版</p>
+        <h1>投資命理羅盤</h1>
+      </div>
+      <button id="openSettingsBtn" class="icon-btn" aria-label="開啟設定">⚙︎</button>
+    </header>
+
+    <main class="screen-wrap">
+      <section id="screenToday" class="screen active" aria-labelledby="todayTitle">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">今日節奏</p>
+            <h2 id="todayTitle">個人化投資提醒</h2>
+            <p id="todaySubtitle" class="muted">請先建立命盤。</p>
+          </div>
+          <div class="score-ring" aria-live="polite"><span id="todayGrade">--</span><small id="todayScore">未評分</small></div>
+        </div>
+
+        <div id="profileNotice" class="notice-card">
+          <strong>需要先建立命盤</strong>
+          <p>到「設定」輸入姓名、出生日期時間與投資風控。所有資料只存在你的 iPhone / 瀏覽器本機。</p>
+          <button class="primary-btn" data-route="settings">前往設定</button>
+        </div>
+
+        <div class="grid-two">
+          <article class="card"><p class="eyebrow">今日操作</p><h3 id="todayAction">尚未產生</h3><p id="todayAdvice" class="body-text">建立命盤後會顯示今日宜忌、倉位、追價風險與停損提醒。</p></article>
+          <article class="card"><p class="eyebrow">命理依據</p><h3 id="todayBasis">--</h3><p id="todayBasisText" class="body-text">--</p></article>
+        </div>
+        <article class="card precision-card"><p class="eyebrow">排盤可信度</p><h3 id="precisionTitle">--</h3><p id="precisionText" class="body-text">--</p></article>
+        <article class="card"><p class="eyebrow">日內時段</p><h3>盤前、開盤、盤中、收盤後節奏</h3><div id="sessionList" class="session-list"></div></article>
+        <article class="card"><p class="eyebrow">今日風控清單</p><h3>進場前逐項確認</h3><ul id="riskChecklist" class="check-list"></ul></article>
+        <article class="card"><p class="eyebrow">分數拆解</p><h3>每個判斷都可追溯</h3><div id="scoreBreakdown" class="breakdown-list"></div></article>
+        <article class="card"><p class="eyebrow">未來 7 日</p><h3>短線節奏預覽</h3><div id="weekList" class="week-list"></div></article>
+      </section>
+
+      <section id="screenForecast" class="screen" aria-labelledby="forecastTitle">
+        <article class="card sticky-input">
+          <p class="eyebrow">指定日期預測</p>
+          <h2 id="forecastTitle">查某一天、某個時段適不適合操作</h2>
+          <label class="field-label" for="targetDate">目標日期</label>
+          <div class="inline-form">
+            <input id="targetDate" type="date">
+            <select id="targetTime" aria-label="目標時段">
+              <option value="08:45">盤前 08:45</option>
+              <option value="09:30" selected>開盤後 09:30</option>
+              <option value="10:30">盤中 10:30</option>
+              <option value="12:30">盤中 12:30</option>
+              <option value="13:25">收盤前 13:25</option>
+              <option value="20:00">夜間檢討 20:00</option>
+            </select>
+            <button id="forecastBtn" class="primary-btn">分析</button>
+          </div>
+          <p class="hint">日期以你設定的時區、節氣與流時判定；若落在節氣交界，會降低可信度並提示複核。</p>
+        </article>
+        <div id="forecastResult" class="forecast-result"></div>
+        <article class="card">
+          <p class="eyebrow">日期比較</p>
+          <h3>把候選進場／加碼日放在一起比</h3>
+          <textarea id="compareDatesInput" rows="3" placeholder="每行一個日期，例如：&#10;2026-06-17 09:30&#10;2026-06-18 13:25"></textarea>
+          <button id="compareDatesBtn" class="secondary-btn full-btn">比較日期</button>
+          <div id="compareDatesResult" class="scan-list"></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">節奏掃描</p>
+          <h3>找出較順與需保守的日子</h3>
+          <div class="inline-form"><select id="scanDaysInput"><option value="30">未來 30 日</option><option value="60">未來 60 日</option><option value="90">未來 90 日</option></select><button id="scanBtn" class="secondary-btn">掃描</button></div>
+          <div id="scanResult" class="scan-list"></div>
+        </article>
+      </section>
+
+      <section id="screenChart" class="screen" aria-labelledby="chartTitle">
+        <article class="card"><p class="eyebrow">命盤總覽</p><h2 id="chartTitle">八字、十神、藏干、格局與大運</h2><div id="chartGrid" class="pillar-grid"></div><div id="chartWarnings" class="warning-list"></div></article>
+        <article class="card"><p class="eyebrow">日主強弱與喜忌</p><h3 id="dayMasterTitle">--</h3><p id="dayMasterText" class="body-text">--</p><div id="elementMeter" class="element-meter"></div></article>
+        <article class="card"><p class="eyebrow">十神分布</p><h3>交易心理與決策偏誤</h3><div id="tenGodGrid" class="tag-grid"></div></article>
+        <article class="card"><p class="eyebrow">格局與投資人格</p><h3 id="investorProfileTitle">--</h3><p id="investorProfileText" class="body-text">--</p></article>
+        <article class="card"><p class="eyebrow">大運</p><h3 id="luckTitle">--</h3><div id="luckList" class="luck-list"></div></article>
+        <article class="card"><p class="eyebrow">姓名學輔助</p><h3 id="nameTitle">--</h3><div id="nameGrid" class="name-grid"></div><p id="nameText" class="body-text">--</p></article>
+      </section>
+
+      <section id="screenRisk" class="screen" aria-labelledby="riskTitle">
+        <article class="card"><p class="eyebrow">風控工作台</p><h2 id="riskTitle">命理分數不能取代交易計畫</h2><div id="decisionPanel" class="decision-panel"></div></article>
+        <article class="card">
+          <p class="eyebrow">市場確認</p>
+          <h3>把你自己的盤勢判斷納入</h3>
+          <div class="grid-two form-grid">
+            <div><label class="field-label" for="marketTrendInput">大盤趨勢</label><select id="marketTrendInput"><option value="unknown">未判斷</option><option value="up">多頭／站上關鍵均線</option><option value="range">區間震盪</option><option value="down">空頭／跌破關鍵均線</option></select></div>
+            <div><label class="field-label" for="marketVolatilityInput">波動度</label><select id="marketVolatilityInput"><option value="normal">正常</option><option value="high">偏高</option><option value="panic">恐慌或急漲急跌</option></select></div>
+            <div><label class="field-label" for="eventRiskInput">消息風險</label><select id="eventRiskInput"><option value="normal">一般</option><option value="earnings">財報／法說／重大公告</option><option value="macro">央行、CPI、FOMC、選舉等總經事件</option></select></div>
+            <div><label class="field-label" for="confirmationInput">標的確認度</label><select id="confirmationInput"><option value="mixed">尚未確認</option><option value="pass">量價／基本面通過</option><option value="fail">與交易計畫相反</option></select></div>
+            <div><label class="field-label" for="liquidityInput">流動性</label><select id="liquidityInput"><option value="normal">正常</option><option value="thin">偏薄</option><option value="crowded">過熱擁擠</option></select></div>
+            <div><label class="field-label" for="positionStateInput">目前部位</label><select id="positionStateInput"><option value="flat">空手／低持倉</option><option value="profit">已有獲利部位</option><option value="loss">已有虧損部位</option></select></div>
+          </div>
+          <button id="saveMarketBtn" class="secondary-btn full-btn">儲存市場狀態</button>
+        </article>
+        <article class="card">
+          <p class="eyebrow">部位計算器</p>
+          <h3>先算可承受虧損，再決定張數</h3>
+          <div class="grid-two form-grid">
+            <div><label class="field-label" for="capitalInput">帳戶金額</label><input id="capitalInput" type="number" inputmode="decimal" placeholder="例如 3000000"></div>
+            <div><label class="field-label" for="maxRiskInput">單筆風險 %</label><input id="maxRiskInput" type="number" step="0.1" inputmode="decimal"></div>
+            <div><label class="field-label" for="entryPriceInput">進場價</label><input id="entryPriceInput" type="number" step="0.01" inputmode="decimal"></div>
+            <div><label class="field-label" for="stopPriceInput">停損價</label><input id="stopPriceInput" type="number" step="0.01" inputmode="decimal"></div>
+          </div>
+          <button id="positionCalcBtn" class="primary-btn full-btn">計算部位</button>
+          <div id="positionResult" class="result-box"></div>
+        </article>
+        <article class="card">
+          <p class="eyebrow">交易日誌與自我回測</p>
+          <h3>記錄運勢分數、決策與實際 R 值</h3>
+          <div class="grid-two form-grid">
+            <div><label class="field-label" for="tradeSymbolInput">標的／策略</label><input id="tradeSymbolInput" type="text" placeholder="例：台指、2330、NVDA、ETF"></div>
+            <div><label class="field-label" for="tradeActionInput">行動</label><select id="tradeActionInput"><option value="observe">觀察</option><option value="buy">進場／加碼</option><option value="sell">減碼／出場</option><option value="hedge">避險</option><option value="skip">放棄交易</option><option value="note">純紀錄</option></select></div>
+            <div><label class="field-label" for="tradeResultInput">結果 R 值，選填</label><input id="tradeResultInput" type="number" step="0.1" inputmode="decimal" placeholder="例：1.5 或 -0.7"></div>
+            <div><label class="field-label" for="journalMoodInput">執行狀態</label><select id="journalMoodInput"><option value="planned">照計畫</option><option value="hesitate">猶豫</option><option value="impulsive">衝動</option><option value="revenge">想翻本</option><option value="neutral" selected>未標記</option></select></div>
+          </div>
+          <textarea id="journalInput" rows="4" placeholder="交易理由、取消條件、停損、盤後檢討……"></textarea>
+          <button id="saveJournalBtn" class="primary-btn full-btn">新增今日紀錄</button>
+          <div id="journalList" class="journal-list"></div>
+        </article>
+      </section>
+
+      <section id="screenKnowledge" class="screen" aria-labelledby="knowledgeTitle">
+        <article class="card"><p class="eyebrow">知識庫</p><h2 id="knowledgeTitle">命理判斷如何轉成投資節奏</h2><div id="knowledgeBlocks" class="knowledge-list"></div></article>
+        <article class="card disclaimer-card"><p class="eyebrow">使用邊界</p><h3>自用參考，不把運勢當單一交易訊號</h3><p class="body-text">本 App 的強項是排盤、流日、情緒風險與紀律提醒。實際資金操作仍必須回到你的交易系統、停損、流動性、法規與市場風險。</p></article>
+      </section>
+
+      <section id="screenSettings" class="screen" aria-labelledby="settingsTitle">
+        <article class="card">
+          <p class="eyebrow">設定</p>
+          <h2 id="settingsTitle">建立你的個人命理模型</h2>
+          <form id="profileForm" class="profile-form">
+            <label class="field-label" for="nameInput">姓名</label>
+            <input id="nameInput" type="text" placeholder="例如：陳琨勝" autocomplete="name">
+            <label class="field-label" for="strokeOverrideInput">康熙筆畫覆寫，選填</label>
+            <input id="strokeOverrideInput" type="text" placeholder="例：16,13,12；可修正罕用字" inputmode="numeric">
+            <p class="hint">若姓名含罕用字，請輸入每個字的康熙筆畫，精準度會比內建小字庫更好。</p>
+
+            <div class="grid-two form-grid">
+              <div><label class="field-label" for="genderInput">性別</label><select id="genderInput"><option value="male">男</option><option value="female">女</option><option value="other">其他／不指定</option></select></div>
+              <div><label class="field-label" for="assetClassInput">主要市場</label><select id="assetClassInput"><option value="tw_stock">台股</option><option value="us_stock">美股</option><option value="futures">期貨</option><option value="crypto">加密資產</option><option value="multi">多市場</option></select></div>
+              <div><label class="field-label" for="birthDateInput">出生日期</label><input id="birthDateInput" type="date"></div>
+              <div><label class="field-label" for="birthTimeInput">出生時間</label><input id="birthTimeInput" type="time"></div>
+              <div><label class="field-label" for="timezoneInput">時區</label><select id="timezoneInput"><option value="8">UTC+8 台灣／中國／香港</option><option value="9">UTC+9 日本</option><option value="7">UTC+7 泰國／越南</option><option value="0">UTC+0</option></select></div>
+              <div><label class="field-label" for="longitudeInput">出生地經度</label><input id="longitudeInput" type="number" step="0.01" value="120.30"></div>
+            </div>
+
+            <label class="toggle-row"><input id="solarTimeInput" type="checkbox" checked><span>啟用真太陽時校正</span></label>
+            <label class="toggle-row"><input id="equationInput" type="checkbox" checked><span>真太陽時加入均時差</span></label>
+            <label class="toggle-row"><input id="ziBoundaryInput" type="checkbox" checked><span>23:00 後視為隔日子時</span></label>
+
+            <details class="advanced-box">
+              <summary>進階精準校正：萬年曆覆核與喜忌覆寫</summary>
+              <p class="hint">若你用專業萬年曆確認四柱、喜忌或大運方向，可在此覆寫。覆寫值會優先於內建近似節氣演算法。</p>
+              <label class="field-label" for="luckDirectionInput">大運方向</label>
+              <select id="luckDirectionInput"><option value="auto">自動：陽男陰女順、陰男陽女逆</option><option value="forward">強制順行</option><option value="backward">強制逆行</option></select>
+              <div class="grid-two form-grid">
+                <div><label class="field-label" for="yearOverrideInput">年柱覆寫</label><input id="yearOverrideInput" type="text" placeholder="例：丁卯" maxlength="2"></div>
+                <div><label class="field-label" for="monthOverrideInput">月柱覆寫</label><input id="monthOverrideInput" type="text" placeholder="例：癸丑" maxlength="2"></div>
+                <div><label class="field-label" for="dayOverrideInput">日柱覆寫</label><input id="dayOverrideInput" type="text" placeholder="例：戊辰" maxlength="2"></div>
+                <div><label class="field-label" for="hourOverrideInput">時柱覆寫</label><input id="hourOverrideInput" type="text" placeholder="例：癸丑" maxlength="2"></div>
+                <div><label class="field-label" for="customUsefulInput">自訂喜用五行</label><input id="customUsefulInput" type="text" placeholder="例：火、木"></div>
+                <div><label class="field-label" for="customAvoidInput">自訂忌避五行</label><input id="customAvoidInput" type="text" placeholder="例：水、金"></div>
+              </div>
+            </details>
+
+            <div class="grid-two form-grid">
+              <div><label class="field-label" for="riskInput">投資風格</label><select id="riskInput"><option value="conservative">保守：優先保本與紀律</option><option value="balanced" selected>平衡：兼顧風險與機會</option><option value="active">積極：可承受較大波動</option></select></div>
+              <div><label class="field-label" for="horizonInput">交易週期</label><select id="horizonInput"><option value="day">日內／短打</option><option value="swing" selected>隔日到數週波段</option><option value="position">波段／部位交易</option></select></div>
+              <div><label class="field-label" for="riskUnitInput">單筆風險上限 %</label><input id="riskUnitInput" type="number" min="0.1" max="5" step="0.1" value="1"></div>
+              <div><label class="field-label" for="dailyRiskUnitInput">每日風險上限 %</label><input id="dailyRiskUnitInput" type="number" min="0.1" max="10" step="0.1" value="2.5"></div>
+              <div><label class="field-label" for="accountSizeInput">預設帳戶資金</label><input id="accountSizeInput" type="number" inputmode="decimal" value="1000000"></div>
+              <div><label class="field-label" for="maxExposureInput">最高總曝險 %</label><input id="maxExposureInput" type="number" min="0" max="100" step="1" value="60"></div>
+              <div><label class="field-label" for="defaultSessionInput">預設判讀時段</label><select id="defaultSessionInput"><option value="preopen">盤前 08:45</option><option value="open" selected>開盤後 09:30</option><option value="midday">盤中 12:30</option><option value="close">收盤前 13:25</option><option value="review">夜間檢討 20:00</option></select></div>
+            </div>
+
+            <label class="toggle-row"><input id="requireConfirmInput" type="checkbox" checked><span>必須通過市場資料確認後才允許進攻</span></label>
+            <div class="action-row"><button type="submit" class="primary-btn">儲存並重新分析</button><button type="button" id="exportBtn" class="secondary-btn">匯出備份</button><button type="button" id="clearBtn" class="danger-btn">清除資料</button></div>
+          </form>
+        </article>
+        <article class="card"><p class="eyebrow">備份／匯入</p><h3>搬到另一支手機或重新部署時使用</h3><textarea id="backupBox" rows="5" placeholder="匯出後會顯示 JSON；也可貼上備份 JSON 後按匯入。"></textarea><button id="importBtn" class="secondary-btn full-btn">匯入 JSON</button></article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主要分頁">
+      <button class="nav-btn active" data-route="today"><span>今日</span></button>
+      <button class="nav-btn" data-route="forecast"><span>預測</span></button>
+      <button class="nav-btn" data-route="chart"><span>命盤</span></button>
+      <button class="nav-btn" data-route="risk"><span>風控</span></button>
+      <button class="nav-btn" data-route="knowledge"><span>知識</span></button>
+      <button class="nav-btn" data-route="settings"><span>設定</span></button>
+    </nav>
+  </div>
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
